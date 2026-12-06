@@ -12,19 +12,19 @@ Pengguna yang mencari referensi film melalui eksplorasi visual (grid poster) dan
 
 | Kategori          | Pustaka                     | Versi           |
 | ----------------- | --------------------------- | --------------- |
-| Core Library      | React                       | 19.0.0          |
-| Language          | TypeScript                  | Kompilator      |
-| Build Tool        | Vite                        | ^5.0.0          |
-| State Management  | Zustand                     | ^5.0.0          |
-| Data Fetching     | @tanstack/react-query       | ^5.66.0         |
-| Data Validation   | Zod                         | ^3.24.0         |
-| Styling Engine    | Tailwind CSS                | ^4.1.12         |
-| Styling Utilities | clsx & tailwind-merge       | ^2.1.1 / ^3.0.1 |
+| Core Library      | React                       | ^19.3.1         |
+| Language          | TypeScript                  | ~7.0.2          |
+| Build Tool        | Vite                        | ^8.4.1          |
+| State Management  | Zustand                     | ^5.1.0          |
+| Data Fetching     | @tanstack/react-query       | ^5.108.6        |
+| Data Validation   | Zod                         | ^4.6.7          |
+| Styling Engine    | Tailwind CSS                | ^4.3.5          |
+| Styling Utilities | clsx & tailwind-merge       | ^2.1.1 / ^3.7.3 |
 | UI Primitives     | shadcn                      | CLI / Radix     |
-| Icons             | lucide-react                | ^0.475.0        |
-| Routing           | react-router-dom            | ^7.8.0          |
-| Animation         | framer-motion               | ^12.23.12       |
-| Scroll Detection  | react-intersection-observer | ^9.15.0         |
+| Icons             | lucide-react                | ^1.88.0         |
+| Routing           | react-router-dom            | ^7.18.7         |
+| Animation         | framer-motion               | ^15.0.1         |
+| Scroll Detection  | react-intersection-observer | ^11.0.1         |
 
 ## 4. Arsitektur
 

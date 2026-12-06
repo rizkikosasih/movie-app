@@ -4,7 +4,6 @@ import { X, Search, Star, Film } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useSearchMovies } from '../hooks/useSearchMovies';
-import type { Movie } from '@/domain/entities';
 import { Spinner } from './ui/spinner';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -16,7 +15,7 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
   const { isSearchOpen, setIsSearchOpen } = useUiStore();
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [hoveredMovie, setHoveredMovie] = useState<Movie | null>(null);
+  const [hoveredMovieId, setHoveredMovieId] = useState<number | null>(null);
 
   // Debounce query
   useEffect(() => {
@@ -27,16 +26,11 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
   }, [query]);
 
   const { data, isLoading } = useSearchMovies(debouncedQuery, 1);
-  const results = data?.movies || [];
-
-  // Reset hovered movie when search results change
-  useEffect(() => {
-    if (results.length > 0) {
-      setHoveredMovie(results[0]);
-    } else {
-      setHoveredMovie(null);
-    }
-  }, [results]);
+  const results = data?.movies ?? [];
+  const activePreviewMovie =
+    results.length > 0
+      ? (results.find((movie) => movie.id === hoveredMovieId) ?? results[0])
+      : null;
 
   if (!isSearchOpen) return null;
 
@@ -56,7 +50,10 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
               type="text"
               placeholder="Cari film..."
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setHoveredMovieId(null);
+              }}
               className="pl-10 pr-4 h-12 w-full bg-zinc-900/60 border-zinc-800 text-zinc-100 placeholder-zinc-500 rounded-xl focus-visible:ring-amber-500 focus-visible:border-amber-500 text-lg"
               autoFocus
             />
@@ -67,6 +64,7 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
             onClick={() => {
               setIsSearchOpen(false);
               setQuery('');
+              setHoveredMovieId(null);
             }}
             className="h-12 w-12 rounded-xl text-zinc-400 hover:text-white hover:bg-zinc-900"
           >
@@ -87,14 +85,15 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
                 {results.map((movie) => (
                   <div
                     key={movie.id}
-                    onMouseEnter={() => setHoveredMovie(movie)}
+                    onMouseEnter={() => setHoveredMovieId(movie.id)}
                     onClick={() => {
                       setIsSearchOpen(false);
                       setQuery('');
+                      setHoveredMovieId(null);
                       onSelectMovie(movie.id);
                     }}
                     className={`flex items-center justify-between p-3.5 rounded-xl cursor-pointer transition-all duration-200 border ${
-                      hoveredMovie?.id === movie.id
+                      activePreviewMovie?.id === movie.id
                         ? 'bg-zinc-900 border-amber-500/30 text-amber-400'
                         : 'border-transparent text-zinc-300 hover:bg-zinc-900/40 hover:text-white'
                     }`}
@@ -126,17 +125,17 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
 
           {/* Right Column: Instant Poster Preview */}
           <div className="hidden md:flex md:col-span-2 items-center justify-center bg-zinc-950/40 border border-zinc-900 rounded-2xl overflow-hidden p-6 h-[75vh]">
-            {hoveredMovie ? (
+            {activePreviewMovie ? (
               <motion.div
-                key={hoveredMovie.id}
+                key={activePreviewMovie.id}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center gap-4 text-center"
               >
-                {hoveredMovie.posterUrl ? (
+                {activePreviewMovie.posterUrl ? (
                   <img
-                    src={hoveredMovie.posterUrl}
-                    alt={hoveredMovie.title}
+                    src={activePreviewMovie.posterUrl}
+                    alt={activePreviewMovie.title}
                     className="w-full max-w-[220px] aspect-2/3 object-cover rounded-xl shadow-2xl border border-zinc-800"
                   />
                 ) : (
@@ -146,11 +145,11 @@ export const SearchOverlay = ({ onSelectMovie }: SearchOverlayProps) => {
                 )}
                 <div>
                   <h4 className="font-serif text-lg font-bold text-zinc-100">
-                    {hoveredMovie.title}
+                    {activePreviewMovie.title}
                   </h4>
                   <p className="text-xs text-zinc-400 mt-1">
-                    {hoveredMovie.releaseDate
-                      ? new Date(hoveredMovie.releaseDate).getFullYear()
+                    {activePreviewMovie.releaseDate
+                      ? new Date(activePreviewMovie.releaseDate).getFullYear()
                       : 'N/A'}
                   </p>
                 </div>

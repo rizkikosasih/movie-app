@@ -56,21 +56,21 @@ TMDB API → RemoteSource → Zod Validation → Mapper → Repository → UseCa
 
 ## 🛠️ Tech Stack
 
-| Kategori             | Teknologi                        |
-| -------------------- | -------------------------------- |
-| **Framework**        | React 19 + TypeScript 6          |
-| **Build Tool**       | Vite 8                           |
-| **Styling**          | Tailwind CSS v4 + shadcn/ui      |
-| **State Management** | Zustand                          |
-| **Data Fetching**    | TanStack React Query v5          |
-| **Validation**       | Zod v4                           |
-| **Routing**          | React Router DOM v7 (HashRouter) |
-| **Animasi**          | Framer Motion                    |
-| **Ikon**             | Lucide React                     |
-| **Carousel**         | Swiper                           |
-| **Infinite Scroll**  | react-intersection-observer      |
-| **Formatter**        | Prettier                         |
-| **Linter**           | Oxlint                           |
+| Kategori             | Teknologi                           |
+| -------------------- | ----------------------------------- |
+| **Framework**        | React 19 + TypeScript 7             |
+| **Build Tool**       | Vite 8                              |
+| **Styling**          | Tailwind CSS v4 + shadcn/ui         |
+| **State Management** | Zustand                             |
+| **Data Fetching**    | TanStack React Query v5             |
+| **Validation**       | Zod v4                              |
+| **Routing**          | React Router DOM v7 (BrowserRouter) |
+| **Animasi**          | Framer Motion                       |
+| **Ikon**             | Lucide React                        |
+| **Carousel**         | Swiper                              |
+| **Infinite Scroll**  | react-intersection-observer         |
+| **Formatter**        | Prettier                            |
+| **Linter**           | Oxlint                              |
 
 ---
 
@@ -78,7 +78,7 @@ TMDB API → RemoteSource → Zod Validation → Mapper → Repository → UseCa
 
 ### Prasyarat
 
-- **Node.js** ≥ 18
+- **Node.js** ≥ 20.19
 - **npm** ≥ 9
 - **TMDB API Read Access Token** — Dapatkan secara gratis di [themoviedb.org](https://www.themoviedb.org/settings/api)
 
