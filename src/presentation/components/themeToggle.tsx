@@ -1,4 +1,4 @@
-import { useTheme } from '@/core/providers/themeProvider';
+import { useTheme } from '@/core/providers/themeContext';
 import { Button } from './ui/button';
 import { Sun, Moon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';

@@ -12,6 +12,11 @@ interface FilterPanelProps {
   onReset: () => void;
 }
 
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: CURRENT_YEAR - 2000 + 1 }, (_, i) =>
+  (CURRENT_YEAR - i).toString()
+);
+
 export const FilterPanel = ({
   activeParams,
   onFilterChange,
@@ -75,12 +80,6 @@ export const FilterPanel = ({
   const activeYear = activeParams.release_date_gte
     ? activeParams.release_date_gte.substring(0, 4)
     : '';
-
-  // Generate years list (from 2026 down to 2000)
-  const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: currentYear - 2000 + 1 }, (_, i) =>
-    (currentYear - i).toString()
-  );
 
   const hasActiveFilters = Object.values(activeParams).some((val) => val !== undefined);
 
@@ -183,7 +182,7 @@ export const FilterPanel = ({
                   className="h-10 px-3 w-full rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/30 dark:border-zinc-800/30 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none focus:border-amber-500 dark:focus:border-amber-400 transition-colors"
                 >
                   <option value="">Semua Tahun</option>
-                  {years.map((y) => (
+                  {YEARS.map((y) => (
                     <option key={y} value={y}>
                       {y}
                     </option>

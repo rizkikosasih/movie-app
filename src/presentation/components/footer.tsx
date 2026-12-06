@@ -1,3 +1,5 @@
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer = () => {
   return (
     <footer className="w-full border-t border-zinc-200/40 bg-zinc-50 dark:border-zinc-800/40 dark:bg-[#050505] py-8 transition-colors duration-300">
@@ -16,8 +18,8 @@ export const Footer = () => {
 
         {/* Copyright */}
         <div className="text-xs text-zinc-500 dark:text-zinc-400">
-          &copy; {new Date().getFullYear()} CineGallery. Developed by Rizki Kosasih. All
-          rights reserved.
+          &copy; {CURRENT_YEAR} CineGallery. Developed by Rizki Kosasih. All rights
+          reserved.
         </div>
       </div>
     </footer>

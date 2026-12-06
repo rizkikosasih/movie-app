@@ -23,13 +23,13 @@ export const Explore = () => {
   const { category = 'trending' } = useParams<{ category: string }>();
   const navigate = useNavigate();
 
-  // Local state to store filter parameters
-  const [activeParams, setActiveParams] = useState<DiscoverMoviesParams>({});
+  // Local state to store filter parameters scoped per category
+  const [filterState, setFilterState] = useState<{
+    category: string;
+    params: DiscoverMoviesParams;
+  }>({ category, params: {} });
 
-  // Reset filters when the URL category changes
-  useEffect(() => {
-    setActiveParams({});
-  }, [category]);
+  const activeParams = filterState.category === category ? filterState.params : {};
 
   const isDiscoverMode = Object.values(activeParams).some((val) => val !== undefined);
 
@@ -59,8 +59,12 @@ export const Explore = () => {
     navigate(`/movie/${movieId}`);
   };
 
+  const handleFilterChange = (params: DiscoverMoviesParams) => {
+    setFilterState({ category, params });
+  };
+
   const handleResetFilters = () => {
-    setActiveParams({});
+    setFilterState({ category, params: {} });
   };
 
   // Extract all movies from paginated data
@@ -107,8 +111,9 @@ export const Explore = () => {
 
         {/* Filter Panel Section */}
         <FilterPanel
+          key={category}
           activeParams={activeParams}
-          onFilterChange={setActiveParams}
+          onFilterChange={handleFilterChange}
           onReset={handleResetFilters}
         />
 
