@@ -86,8 +86,8 @@ TMDB API → RemoteSource → Zod Validation → Mapper → Repository → UseCa
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/rizkikosasih/movie-app.git
-cd movie-app
+git clone https://github.com/rizkikosasih/react-movie-app.git
+cd react-movie-app
 
 # 2. Instal dependensi
 npm install
