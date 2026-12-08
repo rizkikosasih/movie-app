@@ -1,60 +1,68 @@
-# 🎬 CineGallery
+# CineGallery
 
-**CineGallery** adalah aplikasi galeri film modern yang dibangun menggunakan arsitektur **Clean Architecture** dengan React, TypeScript, dan Tailwind CSS v4. Aplikasi ini mengonsumsi data dari [TMDB API](https://www.themoviedb.org/documentation/api) untuk menyajikan katalog film yang kaya, interaktif, dan sinematis.
+**CineGallery** adalah aplikasi galeri film modern yang dibangun menggunakan arsitektur **Clean Architecture** dengan React, TypeScript, dan Tailwind CSS v4. Aplikasi ini mengonsumsi data dari [TMDB API](https://www.themoviedb.org/documentation/api) untuk menyajikan katalog film yang interaktif dan sinematis.
+
+Demo Langsung: [https://cinematic-gallery.vercel.app](https://cinematic-gallery.vercel.app)
 
 > Developed by **Rizki Kosasih**
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-- **🏠 Beranda Sinematis** — Hero banner carousel untuk film trending, dilengkapi baris horizontal per kategori (Trending, Sedang Tayang, Populer, Rating Tertinggi, Akan Datang).
-- **🔍 Pencarian Instan** — Overlay pencarian layar penuh dengan pratinjau poster real-time saat hover.
-- **📖 Halaman Detail Film** — Halaman detail mandiri (`/movie/:id`) menampilkan backdrop sinematik, sinopsis, statistik lengkap (anggaran, pendapatan, durasi), dan rekomendasi film serupa.
-- **🗂️ Halaman Eksplorasi** — Grid galeri responsif (2–6 kolom) dengan infinite scroll otomatis per kategori.
-- **🔖 Watchlist** — Simpan film favorit ke daftar tontonan menggunakan state management Zustand.
-- **🌗 Toggle Tema (Dark/Light)** — Perpindahan tema gelap & terang secara manual dengan animasi clip-path yang halus.
-- **🖱️ Drag-to-Scroll** — Baris film horizontal mendukung geser klik-dan-tarik (click-and-drag) untuk pengguna mouse desktop.
-- **📱 Responsif** — Tata letak yang optimal di seluruh ukuran layar (mobile, tablet, desktop).
+- **Beranda Sinematis**: Hero banner carousel untuk film trending, dilengkapi baris horizontal per kategori (Trending, Sedang Tayang, Populer, Rating Tertinggi, Akan Datang).
+- **Pencarian Instan**: Overlay pencarian layar penuh dengan pratinjau poster real-time saat hover.
+- **Halaman Detail Film**: Halaman detail mandiri (`/movie/:id`) menampilkan backdrop sinematik, sinopsis, statistik lengkap (anggaran, pendapatan, durasi), dan rekomendasi film serupa.
+- **Halaman Eksplorasi**: Grid galeri responsif (2-6 kolom) dengan infinite scroll otomatis per kategori.
+- **Watchlist**: Simpan film favorit ke daftar tontonan menggunakan state management Zustand.
+- **Toggle Tema (Dark/Light)**: Perpindahan tema gelap dan terang secara manual dengan animasi clip-path yang halus.
+- **Drag-to-Scroll**: Baris film horizontal mendukung geser klik-dan-tarik untuk pengguna mouse desktop.
+- **Responsif**: Tata letak yang proporsional di seluruh ukuran layar (mobile, tablet, desktop).
 
 ---
 
-## 🏗️ Arsitektur
+## Arsitektur
 
 Proyek ini mengikuti prinsip **Clean Architecture** dengan pemisahan lapisan yang ketat:
 
-```
+```text
 src/
-├── core/                  # Konfigurasi global & utilitas
-│   ├── api/               # TMDB API client (tmdbFetch)
-│   ├── providers/         # Theme context provider
-│   ├── utils/             # Helper (cn utility)
-│   └── di.ts              # Dependency injection container
-├── data/                  # Lapisan Data (akses eksternal)
-│   ├── datasources/       # Interface & implementasi remote source
-│   ├── mappers/           # DTO → Entity transformer
-│   ├── repositories/      # Interface & implementasi repository
-│   └── schemas/           # Zod validation schemas
-├── domain/                # Lapisan Domain (logika bisnis murni)
-│   ├── entities/          # Tipe data domain (Movie, MovieDetail)
-│   ├── store/             # Zustand state management
-│   └── usecases/          # Use case per fitur
-└── presentation/          # Lapisan Presentasi (UI)
-    ├── components/        # Komponen UI reusable
-    │   └── ui/            # Primitives (Button, Badge, Dialog, dll)
-    ├── hooks/             # React Query custom hooks
-    └── pages/             # Halaman (Home, Explore, MovieDetail)
+├── core/
+│   ├── api/
+│   ├── providers/
+│   ├── utils/
+│   └── di.ts
+├── data/
+│   ├── datasources/
+│   ├── mappers/
+│   ├── repositories/
+│   └── schemas/
+├── domain/
+│   ├── entities/
+│   ├── store/
+│   └── usecases/
+└── presentation/
+    ├── components/
+    │   └── ui/
+    ├── hooks/
+    └── pages/
 ```
+
+Ringkasan lapisan direktori:
+- `src/core/`: Konfigurasi global, klien TMDB API (`tmdbFetch`), penyedia tema, utilitas (`cn`), dan kontainer injeksi dependensi (`di.ts`).
+- `src/data/`: Implementasi dan kontrak sumber data eksternal, skema validasi Zod, transformer DTO ke entitas, serta repositori.
+- `src/domain/`: Entitas murni (`Movie`, `MovieDetail`), store Zustand, dan use case per fitur.
+- `src/presentation/`: Komponen UI beserta primitif `ui/`, custom hooks React Query, dan halaman (`Home`, `Explore`, `MovieDetail`).
 
 ### Alur Data
 
-```
-TMDB API → RemoteSource → Zod Validation → Mapper → Repository → UseCase → React Query Hook → UI Component
+```text
+TMDB API -> RemoteSource -> Zod Validation -> Mapper -> Repository -> UseCase -> React Query Hook -> UI Component
 ```
 
 ---
 
-## 🛠️ Tech Stack
+## Tumpukan Teknologi
 
 | Kategori             | Teknologi                           |
 | -------------------- | ----------------------------------- |
@@ -74,25 +82,32 @@ TMDB API → RemoteSource → Zod Validation → Mapper → Repository → UseCa
 
 ---
 
-## 🚀 Memulai
+## Memulai
 
 ### Prasyarat
 
-- **Node.js** ≥ 20.19
-- **npm** ≥ 9
-- **TMDB API Read Access Token** — Dapatkan secara gratis di [themoviedb.org](https://www.themoviedb.org/settings/api)
+- **Node.js** >= 20.19
+- **npm** >= 9
+- **TMDB API Read Access Token**: Dapatkan secara gratis di [themoviedb.org](https://www.themoviedb.org/settings/api).
 
 ### Instalasi
 
+1. Kloning repositori dan masuk ke direktori proyek:
+
 ```bash
-# 1. Clone repositori
 git clone https://github.com/rizkikosasih/react-movie-app.git
 cd react-movie-app
+```
 
-# 2. Instal dependensi
+2. Pasang seluruh dependensi:
+
+```bash
 npm install
+```
 
-# 3. Salin file environment dan isi token TMDB
+3. Salin berkas konfigurasi lingkungan:
+
+```bash
 cp .env.example .env
 ```
 
@@ -119,29 +134,29 @@ npm run preview
 
 ---
 
-## 📜 Skrip yang Tersedia
+## Skrip yang Tersedia
 
 | Perintah          | Deskripsi                                     |
 | ----------------- | --------------------------------------------- |
 | `npm run dev`     | Menjalankan development server (Vite HMR)     |
-| `npm run build`   | Kompilasi TypeScript + bundle produksi Vite   |
+| `npm run build`   | Kompilasi TypeScript dan bundle produksi Vite |
 | `npm run preview` | Pratinjau build produksi secara lokal         |
 | `npm run lint`    | Menjalankan linter Oxlint                     |
 | `npm run format`  | Memformat seluruh kode sumber dengan Prettier |
 
 ---
 
-## 🌐 Halaman & Rute
+## Halaman & Rute
 
 | Rute                 | Halaman     | Deskripsi                                             |
 | -------------------- | ----------- | ----------------------------------------------------- |
 | `/`                  | Beranda     | Hero banner + baris film per kategori                 |
 | `/explore/:category` | Eksplorasi  | Grid galeri infinite scroll per kategori              |
-| `/movie/:id`         | Detail Film | Halaman detail lengkap dengan statistik & rekomendasi |
+| `/movie/:id`         | Detail Film | Halaman detail lengkap dengan statistik dan rekomendasi |
 
 ---
 
-## 📝 Atribusi
+## Atribusi
 
 Aplikasi ini menggunakan [TMDB API](https://www.themoviedb.org/documentation/api) namun tidak didukung atau disertifikasi oleh TMDB.
 
@@ -149,6 +164,6 @@ Aplikasi ini menggunakan [TMDB API](https://www.themoviedb.org/documentation/api
 
 ---
 
-## 📄 Lisensi
+## Lisensi
 
-Hak cipta © 2026 CineGallery. Developed by **Rizki Kosasih**. All rights reserved.
+Hak cipta 2026 CineGallery. Developed by **Rizki Kosasih**. All rights reserved.
