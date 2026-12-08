@@ -1,87 +1,35 @@
-# AGENTS — Peran dan Tugas AI Agent
+# AGENTS.md - Workspace Rules (react-movie-app)
 
-Pembagian peran mengikuti batas lapisan Clean Architecture pada blueprint. Setiap agent hanya boleh mengubah file dalam lingkup direktori yang ditentukan.
+Aturan spesifik repositori `react-movie-app` (CineGallery, React 19, TypeScript, Vite 8, Tailwind CSS v4, Clean Architecture). Seluruh standar umum rekayasa, alur Git, isolasi linter/formatter, keamanan, dan aktivasi skill (`react-guidelines`, `typescript-guidelines`, `impeccable`, `humanizer`, `architecture-decision-records`, `workspace-documentation`) diwarisi dari `AGENTS-GLOBAL.md`.
 
-## 1. Architect Agent
+## 1. Arsitektur Lapisan (Clean Architecture)
 
-**Lingkup:** `src/core/`, `tsconfig.json`, konfigurasi Vite/Tailwind.
+- Batas ketergantungan wajib dijaga searah: `src/presentation/` memanggil use case pada `src/domain/`, sedangkan `src/domain/` hanya bergantung pada kontrak `MovieRepository` tanpa mengakses implementasi `src/data/` maupun klien API `src/core/`.
+- Seluruh respons TMDB API wajib divalidasi dengan skema Zod (`src/data/schemas/`) sebelum dipetakan menjadi entitas domain (`src/data/mappers/`).
+- Pengelolaan state server menggunakan TanStack Query v5, sedangkan state klien memakai Zustand dengan persistensi `localStorage` (`storageKey = 'movie-app-theme'` pada `src/core/providers/themeProvider.tsx` dipertahankan).
 
-**Tugas:**
+## 2. Konfigurasi Lingkungan & Publikasi
 
-- Inisialisasi struktur project dan path alias.
-- Implementasi `tmdbClient.ts`, `themeProvider.tsx`, `cn.ts`.
-- Menjaga konsistensi konfigurasi build antar environment.
+- Variabel lingkungan klien menggunakan `VITE_TMDB_READ_ACCESS_TOKEN` sesuai `.env.example`.
+- Publikasi produksi berjalan ke Vercel (`vercel.json`) pada domain `https://cinematic-gallery.vercel.app`.
 
-**Batasan:** tidak mengimplementasikan logika bisnis atau komponen UI.
+## 3. Dokumentasi & Verifikasi
 
-## 2. Data Layer Agent
+- Berkas dokumentasi aktif proyek terdiri atas `docs/PRD.md`, `DEV_LOG.md`, dan catatan keputusan arsitektur di `docs/adr/adr-xxx-<slug>.md`.
+- Validasi lokal wajib lulus sebelum penyerahan perubahan:
 
-**Lingkup:** `src/data/`.
+```bash
+npm run lint
+```
 
-**Tugas:**
+```bash
+npx tsc --noEmit
+```
 
-- Implementasi Zod schema (`schemas/`).
-- Implementasi datasource konkrit (`datasources/`).
-- Implementasi repository konkrit (`repositories/`).
-- Implementasi mapper DTO → entity (`mappers/`).
+```bash
+npm run build
+```
 
-**Batasan:** tidak mengakses `src/presentation/`. Interaksi keluar hanya melalui interface yang didefinisikan di `src/data/repositories/*.ts` dan `src/data/datasources/*.ts`.
-
-## 3. Domain Layer Agent
-
-**Lingkup:** `src/domain/`.
-
-**Tugas:**
-
-- Implementasi usecase per fitur (`usecases/`).
-- Implementasi store Zustand (`store/`).
-- Definisi entity (`entities/`).
-
-**Batasan:** usecase hanya bergantung pada interface `MovieRepository`, tidak pada implementasi konkrit repository atau datasource.
-
-## 4. Presentation Agent
-
-**Lingkup:** `src/presentation/`.
-
-**Tugas:**
-
-- Implementasi komponen UI (kartu film, overlay pencarian, grid, toggle tema).
-- Implementasi custom hook yang mengonsumsi usecase melalui `@tanstack/react-query`.
-- Implementasi halaman (Beranda, Eksplorasi, Pencarian, Detail).
-- Implementasi motion/animasi sesuai spesifikasi PRD Section 6.3.
-
-**Batasan:** tidak memanggil `TMDbClient` atau datasource secara langsung. Seluruh pengambilan data melalui usecase.
-
-## 5. Visual Design Agent
-
-**Lingkup:** konfigurasi Tailwind theme, token warna, tipografi.
-
-**Tugas:**
-
-- Menerapkan palet warna "Cinematic Midnight & Electric Amber" (PRD Section 6.1).
-- Menerapkan aturan pemakaian warna aksen pada elemen interaktif.
-- Menetapkan skala tipografi serif/sans-serif.
-- Menetapkan breakpoint grid responsif (2–6 kolom).
-
-**Batasan:** tidak mengubah logika data atau state management.
-
-## 6. QA/Verification Agent
-
-**Lingkup:** lintas layer, read-only terhadap kode.
-
-**Tugas:**
-
-- Verifikasi alur data sesuai diagram PRD Section 4 (Data Flow Diagram pada blueprint Section 10).
-- Verifikasi tidak ada pelanggaran batas antar layer (contoh: presentation memanggil datasource langsung).
-- Verifikasi validasi Zod dijalankan pada setiap respons API sebelum masuk ke domain layer.
-- Verifikasi kesesuaian implementasi UI dengan spesifikasi visual PRD Section 6.
-
-**Batasan:** tidak melakukan implementasi fitur baru, hanya identifikasi ketidaksesuaian.
-
-## Aturan Kolaborasi Antar Agent
-
-1. Urutan kerja mengikuti `INSTRUCTION.md`: Core → Data (contract) → Data (impl) → Domain → Presentation → Visual.
-2. Agent tidak boleh melompati step tanpa hasil step sebelumnya disetujui.
-3. Perubahan kontrak interface (`MovieRepository`, `MovieRemoteSource`) memerlukan koordinasi antara Data Layer Agent dan Domain Layer Agent sebelum implementasi berjalan.
-4. QA/Verification Agent dijalankan setelah setiap step pada `INSTRUCTION.md` selesai, bukan hanya di akhir project.
-5. Sebelum melakukan git commit atau push, Agen WAJIB menjalankan formatter yang terpasang dengan menjalankan perintah `npm run format` pada direktori kerja.
+```bash
+npm audit
+```
